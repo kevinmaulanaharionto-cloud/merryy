@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PULSE</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- SPLASH -->
+    <div id="splash">
+        <div class="splash-inner">
+            <h1 class="splash-logo">PULSE</h1>
+            <p class="splash-sub" id="splash-status">Connecting...</p>
+        </div>
+    </div>
+
+    <!-- LOBBY -->
+    <div id="lobby" class="screen hidden">
+        <div id="lobby-map"></div>
+        
+        <div id="lobby-top">
+            <span class="logo">◉ PULSE</span>
+        </div>
+        
+        <!-- Center Locator -->
+        <button id="center-btn">◎</button>
+        
+        <!-- Main Action Button -->
+        <button id="open-catalog-btn">
+            <span class="btn-icon">⚡</span> GAMES
+        </button>
+
+        <!-- Hidden Catalog Overlay -->
+        <div id="catalog">
+            <div id="catalog-header">
+                <h2 id="catalog-title">GAMES</h2>
+                <button id="close-catalog-btn">✕</button>
+            </div>
+            <div id="catalog-list"></div>
+        </div>
+    </div>
+
+    <!-- GAME -->
+    <div id="game-screen" class="screen hidden">
+        <div id="game-top">
+            <button id="back-btn">← PULSE</button>
+            <span id="game-name"></span>
+        </div>
+        <div id="game-container"></div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
