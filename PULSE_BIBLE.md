@@ -382,5 +382,69 @@ Jika dokumen ini dipaste ke AI lain (Google AI Studio, ChatGPT, dll) sebagai kon
 
 ---
 
-*Dokumen ini terakhir diupdate: 18 April 2026, 03:25 WIB*
-*Conversation ID: c3c4788c-e616-4bd7-a5cc-7b0181a38a86*
+## BAB 8 — EUREKA MOMEN #2: PULSE ADALAH RUNTIME, BUKAN APLIKASI (19 April 2026)
+
+### Konteks
+Pada sesi debugging tanggal 19 April 2026, setelah percobaan membangun fitur Surface AR menggunakan ARCore + SceneView, founder menemukan paradoks fundamental:
+
+> "Kenapa harus dibangun? Dunia nyata itu unlimited kemungkinan. Mau sampai kapan kita membangun fitur?"
+
+Setiap kali ada kemungkinan baru (AR, game mechanics, suara, trigger system), developer harus membangun fitur baru secara manual. Ini bertentangan dengan filosofi sandbox.
+
+### Eureka Momen #2:
+
+> **"Aplikasi tidak mendesign. Player yang mendesign."**
+
+Kalimat ini menjadi pondasi Eureka kedua:
+
+1. **Pulse BUKAN kumpulan fitur.** Pulse adalah RUNTIME — tempat kode AI berjalan.
+2. **AI bukan hanya menerjemahkan prompt jadi data.** AI MENULIS KODE yang berjalan di dalam app.
+3. **Bug dan masalah rendering diselesaikan oleh player lewat prompt**, bukan oleh developer yang edit source code.
+
+### Analogi:
+- **SALAH:** Pulse = Gedung teater yang harus dibangun panggung baru setiap kali ada pertunjukan baru.
+- **BENAR:** Pulse = Gedung teater dengan sutradara AI jenius. Penonton bilang mau nonton apa → sutradara SENDIRI menyiapkan segalanya.
+
+### Arsitektur Runtime:
+
+```
+SEBELUM (hardcoded):
+App punya CubeNode, SphereNode, dll → Player nggak bisa ubah
+
+SESUDAH (runtime):
+App punya WebView kosong → AI generate HTML/CSS/JS → Player bisa ubah lewat prompt
+```
+
+Satu WebView + satu AI yang bisa generate kode = unlimited kemungkinan.
+
+### Keputusan Arsitektur (19 April 2026):
+
+1. **AI Engine diupgrade** dari GLM 5.1 → **Claude Opus** (via proxy Shopee: api.minimax.io/anthropic)
+2. **Rendering hardcoded (CubeNode, SphereNode)** akan diganti dengan **WebView runtime**
+3. **AI akan generate kode (HTML/CSS/JS)** yang berjalan di WebView, bukan hanya data JSON
+4. **Untuk AR:** WebView bisa pakai WebXR
+5. **Untuk peta:** WebView bisa pakai Leaflet
+6. **Untuk game:** WebView bisa pakai Canvas
+7. **Untuk apapun:** HTML bisa render apapun
+
+### Tiga Pilar Minimal Sandbox:
+1. **Creation System** — Prompt → AI → data/kode creation (sudah ada)
+2. **World Layer** — Creations hidup di koordinat GPS dunia nyata (sudah ada, tapi belum shared)
+3. **Renderer** — WebView runtime yang menjalankan kode AI (HARUS DIBANGUN)
+
+### Status Android App (19 April 2026):
+- Project: `C:\Users\acer\AndroidStudioProjects\pulse\`
+- Fitur: Map + AI Chat + GPS + Room DB + AR (prototype)
+- AI Engine: Claude Opus (baru dipasang)
+- Next: Refactor ke WebView runtime architecture
+
+### Pelajaran Penting:
+> "Kita bukan pembuat app. Kita pembuat protokol."
+> — Sama seperti Satoshi bikin Bitcoin protocol + satu client sederhana.
+> — Sama seperti Tim Berners-Lee bikin HTTP + browser jelek pertama.
+> — Pulse Protocol = standar data. Pulse App = bukti konsep pertama.
+
+---
+
+*Dokumen ini terakhir diupdate: 20 April 2026, 01:06 WIB*
+*Conversation IDs: c3c4788c, 387377be*

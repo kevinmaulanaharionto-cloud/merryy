@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/acer/AndroidStudioProjects/pulse/app/src/main/java/com/example/pulse/**)"
+    ]
+  }
+}

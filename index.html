@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>PULSE</title>
+    <title>PULSE — Reality Sandbox</title>
+    <meta name="description" content="An open protocol where humans turn imagination into reality using only words.">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css" />
@@ -13,47 +14,98 @@
     <div id="splash">
         <div class="splash-inner">
             <h1 class="splash-logo">PULSE</h1>
-            <p class="splash-sub" id="splash-status">Connecting...</p>
+            <p class="splash-sub" id="splash-status">Connecting to reality...</p>
         </div>
     </div>
 
-    <!-- LOBBY -->
-    <div id="lobby" class="screen hidden">
-        <div id="lobby-map"></div>
+    <!-- SANDBOX -->
+    <div id="sandbox" class="screen hidden">
+        <div id="sandbox-map"></div>
         
-        <div id="lobby-top">
+        <!-- Top Bar -->
+        <div id="top-bar">
             <span class="logo">◉ PULSE</span>
+            <span class="creation-count" id="creation-count">0 creations</span>
         </div>
         
-        <!-- Center Locator -->
-        <button id="center-btn">◎</button>
-        
-        <!-- Main Action Button -->
-        <button id="open-catalog-btn">
-            <span class="btn-icon">⚡</span> GAMES
-        </button>
+        <!-- Right Side Buttons -->
+        <div id="side-buttons">
+            <button id="center-btn" title="Find me">◎</button>
+            <button id="chat-toggle" title="Chat with AI">💬</button>
+        </div>
 
-        <!-- Hidden Catalog Overlay -->
-        <div id="catalog">
-            <div id="catalog-header">
-                <h2 id="catalog-title">GAMES</h2>
-                <button id="close-catalog-btn">✕</button>
+        <!-- Input Bar (always visible at bottom) -->
+        <div id="input-bar">
+            <input type="text" id="chat-input" 
+                placeholder="Imagine anything..." 
+                autocomplete="off" spellcheck="false" />
+            <button id="chat-send" title="Send">✦</button>
+        </div>
+
+        <!-- Toast (brief AI response) -->
+        <div id="toast" class="hidden">
+            <span id="toast-text"></span>
+        </div>
+
+        <!-- Chat Panel (slide-up overlay) -->
+        <div id="chat-overlay" class="hidden">
+            <div id="chat-header">
+                <span class="chat-title">◉ PULSE AI</span>
+                <button id="chat-close">✕</button>
             </div>
-            <div id="catalog-list"></div>
+            <div id="chat-messages"></div>
+        </div>
+
+        <!-- Creation Detail Panel -->
+        <div id="detail-panel" class="hidden">
+            <div id="detail-header">
+                <span id="detail-icon"></span>
+                <div id="detail-info">
+                    <span id="detail-name"></span>
+                    <div id="detail-meta"></div>
+                </div>
+                <button id="detail-close">✕</button>
+            </div>
+            <p id="detail-desc"></p>
+            <p id="detail-prompt-original"></p>
+            <div id="detail-actions">
+                <button id="detail-delete" class="btn-delete">🗑 Delete</button>
+            </div>
         </div>
     </div>
 
-    <!-- GAME -->
-    <div id="game-screen" class="screen hidden">
-        <div id="game-top">
-            <button id="back-btn">← PULSE</button>
-            <span id="game-name"></span>
+    <!-- API Key Modal -->
+    <div id="api-modal" class="hidden">
+        <div id="api-modal-box">
+            <h2>🔑 Connect Your Mind</h2>
+            <p>Choose your AI provider and paste the API key.</p>
+            
+            <div class="provider-options">
+                <label class="provider-option">
+                    <input type="radio" name="provider" value="glm51" checked />
+                    <div class="provider-card">
+                        <strong>GLM 5.1</strong>
+                        <span>754B · Open Source · Pro</span>
+                        <a href="https://openrouter.ai/settings/keys" target="_blank">Get key →</a>
+                    </div>
+                </label>
+                <label class="provider-option">
+                    <input type="radio" name="provider" value="gemma4" />
+                    <div class="provider-card">
+                        <strong>Gemma 4</strong>
+                        <span>31B · Free tier</span>
+                        <a href="https://aistudio.google.com/apikey" target="_blank">Get key →</a>
+                    </div>
+                </label>
+            </div>
+
+            <input type="password" id="api-key-input" placeholder="Paste API key here..." />
+            <button id="api-key-save">Activate</button>
+            <p class="api-note">Your key stays on your device. Never shared.</p>
         </div>
-        <div id="game-container"></div>
     </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="data.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
